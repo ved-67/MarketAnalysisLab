@@ -1,23 +1,21 @@
 # Market Analysis Lab
 
-Offline Android market-data research app built with Kotlin and Jetpack Compose.
+Android market-history research app built with Kotlin and Jetpack Compose.
 
-## Features
-- Import OHLCV CSV files from Android's file picker.
-- Validate required columns and OHLC relationships.
-- View a candlestick chart for the latest 100 candles.
-- Calculate RSI(14), MACD(12,26,9), and Bollinger Bands(20,2).
-- No broker connection and no network permission.
+## Current features
+- Fetches daily historical OHLCV candles automatically using Alpha Vantage.
+- Search by ticker symbol (for example, IBM).
+- Displays a candlestick chart for the latest 100 daily candles.
+- Calculates RSI(14), MACD(12,26,9), and Bollinger Bands(20,2).
+- Keeps CSV parsing code in the project as an optional data utility; CSV is no longer the primary app workflow.
 
-## CSV format
-Required headers (order may vary): timestamp,open,high,low,close,volume.
-Timestamp may be Unix milliseconds or ISO-8601, e.g. 2026-12-28T10:00:00Z.
+## Setup
+1. Create a free API key with Alpha Vantage at https://www.alphavantage.co/support/#api-key.
+2. Open the app, enter a ticker symbol and API key, then tap **Fetch market data**.
+3. Provider rate limits and symbol coverage may apply. The current integration fetches daily historical data, not tick-by-tick streaming.
 
 ## Build without a PC
-Open Actions, run **Build Android APK**, then download the
-MarketAnalysisLab-debug-apk artifact after the workflow succeeds. Extract
-app-debug.apk and install it on Android.
+Open Actions and download the `MarketAnalysisLab-debug-apk` artifact after the latest workflow run succeeds.
 
 ## Scope
-Historical-data research and paper analysis only. No broker connection,
-real-money execution, predictions, or profitability guarantees.
+Historical market research and paper analysis only. No broker connection or real-money execution. Indicators are descriptive and do not predict outcomes.
